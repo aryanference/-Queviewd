@@ -1,0 +1,23 @@
+# Environment variables
+.env
+
+# Binaries
+/bin/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+
+# Logs
+/logs/*
+!/logs/.gitkeep
+
+# Local test scratch files
+test-run.go
+
+# OS specific
+.DS_Store
+Thumbs.db

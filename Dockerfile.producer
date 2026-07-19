@@ -1,0 +1,26 @@
+# ─── Queviewd Producer — Multi-stage Docker build ────────────────
+FROM golang:1.23-alpine AS builder
+
+WORKDIR /app
+
+# Download dependencies first (cached layer)
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Build the producer binary
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -ldflags="-s -w" -o /producer ./cmd/producer
+
+# ─── Minimal runtime image ────────────────────────────────────────
+FROM alpine:3.20
+
+RUN apk add --no-cache wget ca-certificates
+
+WORKDIR /app
+COPY --from=builder /producer .
+
+RUN mkdir -p logs
+
+EXPOSE 8080
+
+CMD ["./producer"]
